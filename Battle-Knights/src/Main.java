@@ -1,5 +1,10 @@
+import java.sql.Connection;
+
 public class Main {
     public static void main(String[] args) {
+
+        Connection con = sqlConnect.getConnection();
+
     AttackCard attack1 = new AttackCard("a sword", 1, "a sword swing", 5);
     DefenseCard defence1 = new DefenseCard("shield", 2, "a shield to block attacks", 3);
     HealCard heal1 = new HealCard("a potion", 1, "a potion to heal health", 5);
