@@ -1,39 +1,34 @@
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.Properties;
+import java.io.*;
 import java.sql.*;
+import java.util.Properties;
 
 public class sqlConnect {
-    private static Connection conn = null;
-    private static final String Config = "config.txt";
+    private static final String CONFIG = "config.txt";
+    private static String url;
+    private static String user;
+    private static String pass;
 
     static {
         Properties prop = new Properties();
 
-        try(InputStream input = new FileInputStream(Config)) {
+        try (InputStream input = new FileInputStream(CONFIG)) {
             prop.load(input);
 
             String host = prop.getProperty("host", "localhost").trim();
             String port = prop.getProperty("port", "3306").trim();
             String dbName = prop.getProperty("dbName", "").trim();
-            String user = prop.getProperty("user", "").trim();
-            String pass = prop.getProperty("pass", "").trim();
+            user = prop.getProperty("user", "").trim();
+            pass = prop.getProperty("pass", "").trim();
 
-            String url = "jdbc:mysql://" + host + ":" + port + "/" + dbName + "?useSSL=false&serverTimezone=UTC";
-
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            conn = DriverManager.getConnection(url, user, pass);
-            System.out.println("mySQL db connection is successful");
+            url = "jdbc:mysql://" + host + ":" + port + "/" + dbName
+                    + "?useSSL=false&serverTimezone=UTC";
         } catch (IOException e) {
-            System.err.println("couldn't read " + Config + " file");
-            e.printStackTrace();
-        } catch (ClassNotFoundException | SQLException e) {
-            System.err.println("mySQL db connection failed");
+            System.err.println("couldn't read " + CONFIG + " file");
             e.printStackTrace();
         }
     }
-    public static Connection getConnection() {
-        return conn;
+
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(url, user, pass);
     }
 }
